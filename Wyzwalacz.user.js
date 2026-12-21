@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Wyzwalacz – przyciski zamiast checkboxów + podgląd
 // @namespace    https://apedps01.bzmw.gov.pl/
-// @version      8.1
-// @updateURL    https://raw.githubusercontent.com/hardcook69/Skrypty-syrena-python/main/Wyzwalacz.user.js
-// @downloadURL  https://raw.githubusercontent.com/hardcook69/Skrypty-syrena-python/main/Wyzwalacz.user.js
+// @version      8.2
+// @updateURL    https://raw.githubusercontent.com/hardcook69/Syrena-Tempermokey/main/Wyzwalacz.user.js
+// @downloadURL  https://raw.githubusercontent.com/hardcook69/Syrena-Tempermokey/main/Wyzwalacz.user.js
 // @description  Zamienia checkboxy w oknie "Wyzwalacz" (kreator CRON, wszystkie zakładki) na przyciski (dwa style dla grup Minuta/Godzina/Dzień oraz Miesiąc/Rok), usuwa domyślne zaznaczenie "0" w Minutach/Godzinach, powiększa okno, dwuklik = zaznacz tylko tę wartość.
 // @match        *://apedps01.bzmw.gov.pl/*
 // @run-at       document-idle
@@ -293,7 +293,7 @@
   }
 
   async function fetchPlanDates(planId) {
-    const url = 'http://ttapedps01.bzmw.gov.pl:5070/api/plan/view/' + planId;
+    const url = 'http://' + location.hostname + ':5070/api/plan/view/' + planId; // API na tym samym hoście co strona
     const res = await fetch(url, { credentials: 'include' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
